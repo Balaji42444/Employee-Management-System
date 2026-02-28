@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Portal Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+        <h2>Employee Portal</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="Enter Username" required>
+            <input type="password" id="password" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+            <p id="error" class="error"></p>
+        </form>
+    </div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+
+loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const users = [
+        {username: "admin", password: "1234", role: "admin"},
+        {username: "employee", password: "1234", role: "employee"}
+    ];
+
+    const validUser = users.find(user => 
+        user.username === username && user.password === password
+    );
+
+    if(validUser){
+        localStorage.setItem("loggedInUser", JSON.stringify(validUser));
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("error").innerText = "Invalid Credentials!";
+    }
+});
+</script>
+
+</body>
+</html>
